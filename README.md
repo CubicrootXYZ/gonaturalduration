@@ -44,6 +44,10 @@ func main() {
 	duration := gonaturalduration.Parse("in 1 hour")
 	log.Printf("%v", duration)
 
+	// Remove numeric duration phrases while keeping the surrounding text.
+	duration, rest := gonaturalduration.ParseWithRemainder("Bake 1 hour and 15 minutes!")
+	log.Printf("%v %s", duration, rest) // 1h15m0s Bake!
+
 	// ParseNumber can handle digits and written numbers
 	duration = gonaturalduration.ParseNumber("let's do that in two hundred twenty two thousand and two hundred twenty two hours")
 	log.Printf("%v", duration)
